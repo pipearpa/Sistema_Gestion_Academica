@@ -20,7 +20,7 @@ public class Sistema_Gestion_Academica_ {
     static int[] numAsignaturas = new int[10];
 
     // Matriz de notas: cada fila es un estudiante y cada columna es una asignatura.
-    // notas[0][2] es la tercera nota del primer estudiante.
+   
     static double[][] notas = new double[10][5];
 
     // Arreglos donde se guardan los resultados que calculamos de cada estudiante
@@ -32,10 +32,10 @@ public class Sistema_Gestion_Academica_ {
     static boolean[] conNotas = new boolean[10];
 
     // Cuenta cuantos estudiantes llevamos registrados.
-    // Tambien nos dice en que posicion guardar al siguiente estudiante.
+    // Tambien nos dice en que posicion guardar al siguiente estudiante
     static int cantidad = 0;
 
-    // El Scanner sirve para leer lo que el usuario escribe por teclado
+    
     static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -45,7 +45,7 @@ public class Sistema_Gestion_Academica_ {
 
         int opcion;
 
-        // CICLO DO-WHILE: el menu se muestra una vez y se repite
+        // el menu se muestra una vez y se repite
         // hasta que el usuario elija la opcion 8 (salir).
         do {
             System.out.println("\n===== SISTEMA DE GESTION ACADEMICA =====");
@@ -97,7 +97,7 @@ public class Sistema_Gestion_Academica_ {
 
     // ===================== 1. REGISTRAR ESTUDIANTE =====================
     static void registrarEstudiante() {
-        // CONDICIONAL: si ya hay 10 estudiantes, los arreglos estan llenos
+        // si ya hay 10 estudiantes, los arreglos estan llenos
         if (cantidad == 10) {
             System.out.println("Ya no caben mas estudiantes.");
             return; // sale del metodo sin registrar nada
