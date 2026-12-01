@@ -7,12 +7,10 @@ package sistema_gestion_academica_;
 import java.util.Locale;
 import java.util.Scanner;
 
-
 public class Sistema_Gestion_Academica_ {
 
-    // ===================== ARREGLOS =====================
+    // ARREGLOS 
     // Cada arreglo guarda un dato de todos los estudiantes (maximo 10).
- 
     static String[] codigos = new String[10];
     static String[] nombres = new String[10];
     static int[] edades = new int[10];
@@ -20,7 +18,6 @@ public class Sistema_Gestion_Academica_ {
     static int[] numAsignaturas = new int[10];
 
     // Matriz de notas: cada fila es un estudiante y cada columna es una asignatura.
-   
     static double[][] notas = new double[10][5];
 
     // Arreglos donde se guardan los resultados que calculamos de cada estudiante
@@ -35,7 +32,6 @@ public class Sistema_Gestion_Academica_ {
     // Tambien nos dice en que posicion guardar al siguiente estudiante
     static int cantidad = 0;
 
-    
     static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -61,7 +57,7 @@ public class Sistema_Gestion_Academica_ {
             opcion = sc.nextInt();
             sc.nextLine(); // nextInt deja un "enter" pendiente; esta linea lo limpia
 
-            // SWITCH: segun el numero elegido se llama al metodo que le corresponde
+            // segun el numero elegido se llama al metodo que le corresponde
             switch (opcion) {
                 case 1:
                     registrarEstudiante();
@@ -95,7 +91,7 @@ public class Sistema_Gestion_Academica_ {
         } while (opcion != 8);
     }
 
-    // ===================== 1. REGISTRAR ESTUDIANTE =====================
+    // REGISTRAR ESTUDIANTE 
     static void registrarEstudiante() {
         // si ya hay 10 estudiantes, los arreglos estan llenos
         if (cantidad == 10) {
@@ -133,7 +129,7 @@ public class Sistema_Gestion_Academica_ {
         numAsignaturas[cantidad] = sc.nextInt();
         sc.nextLine();
 
-        // VALIDACION: la matriz solo tiene 5 columnas, asi que el numero debe estar entre 1 y 5
+        // la matriz solo tiene 5 columnas, asi que el numero debe estar entre 1 y 5
         if (numAsignaturas[cantidad] < 1 || numAsignaturas[cantidad] > 5) {
             System.out.println("Numero no valido, se dejo en 1 asignatura.");
             numAsignaturas[cantidad] = 1;
@@ -144,7 +140,7 @@ public class Sistema_Gestion_Academica_ {
         System.out.println("Estudiante registrado.");
     }
 
-    // ===================== 2. CONSULTAR ESTUDIANTES =====================
+    // CONSULTAR ESTUDIANTES 
     static void consultarEstudiantes() {
         if (cantidad == 0) {
             System.out.println("No hay estudiantes registrados.");
@@ -173,7 +169,7 @@ public class Sistema_Gestion_Academica_ {
         }
     }
 
-    // ===================== 3. REGISTRAR CALIFICACIONES =====================
+    // REGISTRAR CALIFICACIONES 
     static void registrarCalificaciones() {
         System.out.print("Codigo del estudiante: ");
         String codigo = sc.nextLine();
@@ -199,11 +195,11 @@ public class Sistema_Gestion_Academica_ {
         double mayor = 0;  // empieza en 0 (la nota mas baja posible) para encontrar la mayor
         double menor = 5;  // empieza en 5 (la nota mas alta posible) para encontrar la menor
 
-        // CICLO FOR: se pide una nota por cada asignatura del estudiante
+        // se pide una nota por cada asignatura del estudiante
         for (int j = 0; j < numAsignaturas[pos]; j++) {
             double nota;
 
-            // CICLO DO-WHILE: repite la pregunta mientras la nota este fuera de 0 a 5
+            // repite la pregunta mientras la nota este fuera de 0 a 5
             do {
                 System.out.print("Nota " + (j + 1) + " (0 a 5): ");
                 nota = sc.nextDouble();
@@ -229,8 +225,8 @@ public class Sistema_Gestion_Academica_ {
         }
         sc.nextLine(); // limpia el "enter" que deja nextDouble
 
-        // PROCESO: guardar los resultados.
-        // Promedio = suma de las notas dividida entre cuantas notas son.
+        // guardar los resultados.
+        // promedio suma de las notas dividida entre cuantas notas son.
         promedios[pos] = suma / numAsignaturas[pos];
         notasMaximas[pos] = mayor;
         notasMinimas[pos] = menor;
@@ -239,7 +235,7 @@ public class Sistema_Gestion_Academica_ {
         System.out.println("Notas guardadas.");
     }
 
-    // ===================== 4. CALCULAR PROMEDIO ACADEMICO =====================
+    // CALCULAR PROMEDIO ACADEMICO 
     // El promedio, la nota maxima y la minima ya se calcularon al registrar las notas
     // (opcion 3). Aqui solo se muestran.
     static void calcularPromedio() {
@@ -261,7 +257,7 @@ public class Sistema_Gestion_Academica_ {
         }
     }
 
-    // ===================== 5. APROBADOS Y REPROBADOS =====================
+    // APROBADOS Y REPROBADOS 
     // Se aprueba con un promedio de 3.0 o mas.
     static void aprobadosReprobados() {
         int aprobados = 0;   // contador de aprobados
@@ -289,7 +285,7 @@ public class Sistema_Gestion_Academica_ {
         System.out.println("Total reprobados: " + reprobados);
     }
 
-    // ===================== 6. BUSCAR ESTUDIANTE =====================
+    // BUSCAR ESTUDIANTE 
     static void buscarEstudiante() {
         System.out.print("Codigo a buscar: ");
         String codigo = sc.nextLine();
@@ -310,7 +306,7 @@ public class Sistema_Gestion_Academica_ {
         }
     }
 
-    // ===================== 7. ESTADISTICAS DEL GRUPO =====================
+    // ESTADISTICAS DEL GRUPO 
     static void estadisticas() {
         System.out.println("Total de estudiantes: " + cantidad);
 
